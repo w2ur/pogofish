@@ -1,7 +1,7 @@
 # Development
 
 Reference for working on Pogofish: what each part of the repository does, every
-command, the board build the hub embeds, and the round-1 web article. The
+command, the board-only build (no longer embedded by the hub), and the round-1 web article. The
 [README](../README.md) keeps only what a visitor needs.
 
 ## What's in the box
@@ -19,9 +19,9 @@ command, the board build the hub embeds, and the round-1 web article. The
 
 React 19 + TypeScript + Vite + Tailwind v4. The entire app is one scroll-driven story page; the playable game is a scene within it. No routing, no backend — all inference runs client-side via ONNX Runtime Web against models loaded from `app/public/models/`.
 
-#### Board build for the hub
+#### Board-only build
 
-`cd app && npm run build:board` builds a second, board-only entry (`app/board.html` → `app/src/board/`) into `app/dist-board/`, with base `/pogofish/`: the hub copies that folder and embeds it in an iframe. It plays a human against the round-2 net (`az-lc1-s1`, AlphaZero + MCTS) under `lc1-2`, with a colour choice, three levels (easy 25, normal 100, hard 400 simulations, the CLI's numbers; only "normal" is the measured one) and a new-game button. Language and theme come from `?lang=fr|en` and `?theme=light|dark`; the host can switch the theme with a same-origin `postMessage({ pogofishTheme })`.
+`cd app && npm run build:board` builds a second, board-only entry (`app/board.html` → `app/src/board/`) into `app/dist-board/`, with base `/pogofish/`. The hub used to copy that folder and embed it in an iframe; it removed that copy on 2026-11-21, so nothing consumes the build today. It plays a human against the round-2 net (`az-lc1-s1`, AlphaZero + MCTS) under `lc1-2`, with a colour choice, three levels (easy 25, normal 100, hard 400 simulations, the CLI's numbers; only "normal" is the measured one) and a new-game button. Language and theme come from `?lang=fr|en` and `?theme=light|dark`; the host can switch the theme with a same-origin `postMessage({ pogofishTheme })`.
 
 It ships `index.html`, the engine wasm, `models/lc1-2/az-lc1-s1.onnx` and the non-JSEP ONNX Runtime pair (`ort/ort-wasm-simd-threaded.{wasm,mjs}`). It leaves out the LC3 variant, the DQN net, the raw-policy player, the minimax table and every other file of `app/public/`.
 
@@ -152,7 +152,7 @@ cargo test --workspace
 # Web app
 cd app && npx vitest run
 cd app && npm run build
-cd app && npm run build:board   # board-only build for the hub → app/dist-board/
+cd app && npm run build:board   # board-only build → app/dist-board/
 
 # Terminal game against the trained net (see --help)
 cargo run --release -p pogofish-cli -- --colour red --level normal
@@ -209,5 +209,5 @@ Then open `http://localhost:5173`. The CTA in the bottom-right (`▶ Play`) or t
 ## Deployment
 
 - `app/netlify.toml` is the round-1 article's static Netlify build from `app/` (no server-side code). Its subdomain, `pogofish.revah.paris`, is retired: it answers with a 301 to the story on the hub, <https://william.revah.paris/en/stories/pogofish/>.
-- The round-2 board is served by the hub: `npm run build:board` writes `app/dist-board/`, and the hub's `scripts/sync-pogofish-board.sh` copies it into its own `public/pogofish/`.
+- The `app/dist-board/` build is no longer served: the hub removed its `public/pogofish/` copy and its `scripts/sync-pogofish-board.sh` on 2026-11-21. The round-2 board the story offers is now `<pogo-board>` from the figures build (`figures/`, synced to the hub's `public/pogo/`). `npm run build:board` still writes `app/dist-board/`.
 - The terminal game is released by pushing a tag `cli-vX.Y.Z`; `.github/workflows/release-cli.yml` tests, builds and attaches the binaries to a GitHub release.

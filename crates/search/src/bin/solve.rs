@@ -95,7 +95,7 @@ fn write_results(
             entry.value
         )?;
         written += 1;
-        if written % 100_000 == 0 {
+        if written.is_multiple_of(100_000) {
             eprint!("\r  Written {written}/{}...", tt.len());
             let _ = std::io::stderr().flush();
         }

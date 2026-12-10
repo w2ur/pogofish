@@ -7,7 +7,7 @@ Pogofish is a browser-based Pogo board game with AI opponents trained via AlphaZ
 ## Tech Stack
 
 ### Rust workspace (`crates/`)
-- Rust 1.79+ (stable toolchain)
+- Rust 1.88+ (stable toolchain; 1.88 is the floor of the locked dependencies)
 - `pogofish-engine` — Game rules, state, legal moves, rulesets (`Uncapped`, LC1/LC2/LC3, LC1Draw; `RuleSet` parses and prints `uncapped`, `lc1-N`, `lc1d-N`, …)
 - `pogofish-infer` — Pure-Rust inference (no libtorch): input features, action indexing, MLP forward pass reading exported `.pfw` weights (and the TD value net's `.pfv`), and the neural MCTS shared with training (`Evaluator` trait), the `v4bench` binary (one protocol for every player), `v5game` (the game shown for a stage in round 5)
 - `pogofish-search` — Minimax (alpha-beta + TT), MCTS (PUCT), checkpointer, scripted `random`/`greedy` players (seeded, no dependency), the retrograde solver of the uncapped game (`retro.rs`, binary `retro`), the tabular value learner (`qtab.rs`, binary `qtrain`, no libtorch)
@@ -228,12 +228,12 @@ npm install
 npm run dev        # dev server
 npm run build      # production build (tsc → vite → prerender; see below)
 npx vitest run     # run tests
-npm run build:board  # board-only build for the hub → app/dist-board/
+npm run build:board  # board-only build → app/dist-board/
 ```
 
-### Board-only build (for the hub)
+### Board-only build (formerly for the hub)
 
-A second Vite entry, `app/board.html` + `app/src/board/`, built by `vite.board.config.ts` (base `/pogofish/`, no PWA, `publicDir: false`) into `app/dist-board/` (git-ignored). **`dist-board/` is what the hub copies** into its `public/pogofish/`. It is the human vs the round-2 net under `lc1-2` only; the output must contain exactly one `.onnx` (`find dist-board -name '*.onnx'`; `dist/` has five) and no minimax table.
+A second Vite entry, `app/board.html` + `app/src/board/`, built by `vite.board.config.ts` (base `/pogofish/`, no PWA, `publicDir: false`) into `app/dist-board/` (git-ignored). The hub no longer copies `dist-board/` (it deleted its `public/pogofish/` on 2026-11-21), so nothing consumes it today. It is the human vs the round-2 net under `lc1-2` only; the output must contain exactly one `.onnx` (`find dist-board -name '*.onnx'`; `dist/` has five) and no minimax table.
 
 - Every asset URL goes through `assetUrl()` (`src/ai/assets.ts`, `import.meta.env.BASE_URL`): never write a literal `/ort/` or `/models/`, the main SPA (base `/`) and this build (base `/pogofish/`) share the code.
 - The config aliases `onnxruntime-web` to `onnxruntime-web/wasm`: the default entry probes for the JSEP wasm, which this build does not ship (a 404 in the console).
@@ -278,9 +278,10 @@ directory must be `app` (that is where `netlify.toml` lives). See the
 
 `pogofish.revah.paris` is **retired** (2026-09-30): the hub redirects it to the
 Pogofish récit, `https://william.revah.paris/stories/pogofish/` (French) and
-`https://william.revah.paris/en/stories/pogofish/`. The board is embedded in that
-récit from the hub's built copy at `/pogofish/` (see "Board-only build"); this
-repo no longer has a live deployment of its own.
+`https://william.revah.paris/en/stories/pogofish/`. The récit now embeds the figures build
+(its `<pogo-board>` plays the same round-2 net) from the hub's `public/pogo/`, not `app/dist-board/`; this repo no longer has a live
+deployment of its own. `app/` is kept because `tools/article-visuals/figures-export.mjs`
+and the figures real-browser check take `playwright-core` and Chromium from `app/node_modules`.
 
 ## Project-Specific Rules
 
