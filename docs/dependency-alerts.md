@@ -24,3 +24,10 @@ site (`app/dist`, `app/dist-board`; as of 2026-12 neither is deployed), the WASM
 | `zstd-safe` 5.0.2 | RUSTSEC-2026-0403 and eight "unsound" warnings | Same chain as `zip` (`zip` 0.6 → `zstd` 0.11 → `zstd-safe` 5); fixed by the same `tch` upgrade, same exposure. |
 
 Revisit the last two when `tch` is next upgraded.
+
+## Update (2026-12-10)
+
+`happy-dom` (`figures/`, the vitest DOM, dev only, parses only the repo's own fixtures) had
+two high advisories, GHSA-834v-8h66-3h79 and GHSA-c8p4-j97h-3vg8, opened 2026-11-19 after the
+triage above. Fixed by `happy-dom` 20.14.6 → 21.0.4; the 943 figures tests pass and
+`npm audit` in `figures/` reports 0 vulnerabilities.
