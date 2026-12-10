@@ -279,7 +279,7 @@ directory must be `app` (that is where `netlify.toml` lives). See the
 `pogofish.revah.paris` is **retired** (2026-09-30): the hub redirects it to the
 Pogofish récit, `https://william.revah.paris/stories/pogofish/` (French) and
 `https://william.revah.paris/en/stories/pogofish/`. The récit now embeds the figures build
-from the hub's `public/pogo/`, not the board; this repo no longer has a live
+(its `<pogo-board>` plays the same round-2 net) from the hub's `public/pogo/`, not `app/dist-board/`; this repo no longer has a live
 deployment of its own. `app/` is kept because `tools/article-visuals/figures-export.mjs`
 and the figures real-browser check take `playwright-core` and Chromium from `app/node_modules`.
 

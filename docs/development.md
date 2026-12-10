@@ -209,5 +209,5 @@ Then open `http://localhost:5173`. The CTA in the bottom-right (`▶ Play`) or t
 ## Deployment
 
 - `app/netlify.toml` is the round-1 article's static Netlify build from `app/` (no server-side code). Its subdomain, `pogofish.revah.paris`, is retired: it answers with a 301 to the story on the hub, <https://william.revah.paris/en/stories/pogofish/>.
-- The round-2 board is no longer served: the hub removed its `public/pogofish/` copy and its `scripts/sync-pogofish-board.sh` on 2026-11-21, and the story now embeds the figures build (`figures/`, synced to the hub's `public/pogo/`). `npm run build:board` still writes `app/dist-board/`.
+- The `app/dist-board/` build is no longer served: the hub removed its `public/pogofish/` copy and its `scripts/sync-pogofish-board.sh` on 2026-11-21. The round-2 board the story offers is now `<pogo-board>` from the figures build (`figures/`, synced to the hub's `public/pogo/`). `npm run build:board` still writes `app/dist-board/`.
 - The terminal game is released by pushing a tag `cli-vX.Y.Z`; `.github/workflows/release-cli.yml` tests, builds and attaches the binaries to a GitHub release.
