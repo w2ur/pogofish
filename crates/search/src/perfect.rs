@@ -1046,7 +1046,10 @@ mod tests {
     fn held_out_matches_perfect_learn_order() {
         let dir = std::env::var("POGOFISH_TABLE")
             .expect("POGOFISH_TABLE must name the directory holding table.bin and reachable.bin");
-        let sv = Solved::load(std::path::Path::new(&dir)).expect("load the solved table");
+        // cargo runs a test from its crate directory: read a relative path from
+        // the workspace root, where the documented `models/v3-solve` lives.
+        let root = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../..");
+        let sv = Solved::load(&root.join(&dir)).expect("load the solved table");
         let (won, drawn) = held_out(&sv, 200, 200, 31);
         assert_eq!(
             &won[..5],
