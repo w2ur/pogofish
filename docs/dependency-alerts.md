@@ -4,7 +4,7 @@ GitHub reported nine Dependabot alerts on 2026-11-10 (3 critical, 5 moderate, 1 
 Dependabot list itself was not readable from the session that handled them; the alerts were
 reproduced locally with `npm audit` (`app/`) and `cargo audit` (workspace), which cover the
 same advisory databases. Exposure is judged against the three things that ship: the static
-site (`app/dist`, `app/dist-board`), the WASM engine (`wasm-pkg/`) and the CLI binary
+site (`app/dist`, `app/dist-board`; as of 2026-12 neither is deployed), the WASM engine (`wasm-pkg/`) and the CLI binary
 (`pogofish-cli`, released by `release-cli.yml`).
 
 ## Fixed

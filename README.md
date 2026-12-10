@@ -58,14 +58,14 @@ Needs a Rust toolchain (`rust-toolchain.toml`) and Node for the web app. No envi
 ```bash
 cargo test --workspace                                              # engine, inference, search, training
 cargo run --release -p pogofish-cli -- --colour red --level normal  # the terminal game, from source
-cd app && npm install && npx vitest run && npm run build:board      # the board the hub embeds → app/dist-board/
+cd app && npm install && npx vitest run && npm run build:board      # the standalone board build → app/dist-board/
 ```
 
 Or install the terminal game without cloning (self-contained binary, the net is embedded, no libtorch): `cargo install --git https://github.com/w2ur/pogofish pogofish-cli`.
 
 ## Deploy
 
-The board is served by the hub, william.revah.paris, which copies `app/dist-board/` into its own `public/pogofish/`. The terminal game ships by pushing a `cli-vX.Y.Z` tag, which builds and attaches the binaries to a GitHub release. The round-1 article's subdomain, `pogofish.revah.paris`, is retired and redirects to the story.
+The hub, william.revah.paris, no longer copies the board (it removed its `public/pogofish/` on 2026-11-21); the récit embeds the figures build instead, and `app/` has no live deployment. The terminal game ships by pushing a `cli-vX.Y.Z` tag, which builds and attaches the binaries to a GitHub release. The round-1 article's subdomain, `pogofish.revah.paris`, is retired and redirects to the story.
 
 ## Documentation
 

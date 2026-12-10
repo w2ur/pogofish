@@ -228,12 +228,12 @@ npm install
 npm run dev        # dev server
 npm run build      # production build (tsc → vite → prerender; see below)
 npx vitest run     # run tests
-npm run build:board  # board-only build for the hub → app/dist-board/
+npm run build:board  # board-only build → app/dist-board/
 ```
 
-### Board-only build (for the hub)
+### Board-only build (formerly for the hub)
 
-A second Vite entry, `app/board.html` + `app/src/board/`, built by `vite.board.config.ts` (base `/pogofish/`, no PWA, `publicDir: false`) into `app/dist-board/` (git-ignored). **`dist-board/` is what the hub copies** into its `public/pogofish/`. It is the human vs the round-2 net under `lc1-2` only; the output must contain exactly one `.onnx` (`find dist-board -name '*.onnx'`; `dist/` has five) and no minimax table.
+A second Vite entry, `app/board.html` + `app/src/board/`, built by `vite.board.config.ts` (base `/pogofish/`, no PWA, `publicDir: false`) into `app/dist-board/` (git-ignored). The hub no longer copies `dist-board/` (it deleted its `public/pogofish/` on 2026-11-21), so nothing consumes it today. It is the human vs the round-2 net under `lc1-2` only; the output must contain exactly one `.onnx` (`find dist-board -name '*.onnx'`; `dist/` has five) and no minimax table.
 
 - Every asset URL goes through `assetUrl()` (`src/ai/assets.ts`, `import.meta.env.BASE_URL`): never write a literal `/ort/` or `/models/`, the main SPA (base `/`) and this build (base `/pogofish/`) share the code.
 - The config aliases `onnxruntime-web` to `onnxruntime-web/wasm`: the default entry probes for the JSEP wasm, which this build does not ship (a 404 in the console).
@@ -278,9 +278,10 @@ directory must be `app` (that is where `netlify.toml` lives). See the
 
 `pogofish.revah.paris` is **retired** (2026-09-30): the hub redirects it to the
 Pogofish récit, `https://william.revah.paris/stories/pogofish/` (French) and
-`https://william.revah.paris/en/stories/pogofish/`. The board is embedded in that
-récit from the hub's built copy at `/pogofish/` (see "Board-only build"); this
-repo no longer has a live deployment of its own.
+`https://william.revah.paris/en/stories/pogofish/`. The récit now embeds the figures build
+from the hub's `public/pogo/`, not the board; this repo no longer has a live
+deployment of its own. `app/` is kept because `tools/article-visuals/figures-export.mjs`
+and the figures real-browser check take `playwright-core` and Chromium from `app/node_modules`.
 
 ## Project-Specific Rules
 
