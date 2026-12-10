@@ -7,7 +7,7 @@ Pogofish is a browser-based Pogo board game with AI opponents trained via AlphaZ
 ## Tech Stack
 
 ### Rust workspace (`crates/`)
-- Rust 1.88+ (the floor of the locked dependencies) (stable toolchain)
+- Rust 1.88+ (stable toolchain; 1.88 is the floor of the locked dependencies)
 - `pogofish-engine` — Game rules, state, legal moves, rulesets (`Uncapped`, LC1/LC2/LC3, LC1Draw; `RuleSet` parses and prints `uncapped`, `lc1-N`, `lc1d-N`, …)
 - `pogofish-infer` — Pure-Rust inference (no libtorch): input features, action indexing, MLP forward pass reading exported `.pfw` weights (and the TD value net's `.pfv`), and the neural MCTS shared with training (`Evaluator` trait), the `v4bench` binary (one protocol for every player), `v5game` (the game shown for a stage in round 5)
 - `pogofish-search` — Minimax (alpha-beta + TT), MCTS (PUCT), checkpointer, scripted `random`/`greedy` players (seeded, no dependency), the retrograde solver of the uncapped game (`retro.rs`, binary `retro`), the tabular value learner (`qtab.rs`, binary `qtrain`, no libtorch)
