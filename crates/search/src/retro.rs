@@ -813,8 +813,10 @@ impl Bitset {
     pub fn from_bytes(bytes: &[u8]) -> Bitset {
         Bitset {
             words: bytes
-                .chunks_exact(8)
-                .map(|c| AtomicU64::new(u64::from_le_bytes(c.try_into().unwrap())))
+                .as_chunks::<8>()
+                .0
+                .iter()
+                .map(|c| AtomicU64::new(u64::from_le_bytes(*c)))
                 .collect(),
         }
     }
@@ -850,7 +852,7 @@ pub fn bfs(
                     let b = g.unrank(i);
                     let mut visit = |c: Board| {
                         let j = g.rank(&c);
-                        if within.map_or(true, |w| w.get(j)) && seen.set(j) {
+                        if within.is_none_or(|w| w.get(j)) && seen.set(j) {
                             next.set(j);
                             found += 1;
                         }
@@ -921,8 +923,8 @@ pub fn load_table(path: &std::path::Path, size: u64) -> anyhow::Result<(Vec<u16>
     for chunk in t.chunks_mut(1 << 20) {
         let bytes = &mut buf[..chunk.len() * 2];
         r.read_exact(bytes)?;
-        for (v, b) in chunk.iter_mut().zip(bytes.chunks_exact(2)) {
-            *v = u16::from_le_bytes([b[0], b[1]]);
+        for (v, b) in chunk.iter_mut().zip(bytes.as_chunks::<2>().0) {
+            *v = u16::from_le_bytes(*b);
         }
     }
     let mut rest = [0u8; 1];

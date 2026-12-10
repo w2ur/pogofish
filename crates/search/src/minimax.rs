@@ -190,7 +190,7 @@ fn negamax_with_progress(
 ) -> (i8, Option<Move>) {
     *nodes += 1;
 
-    if *nodes % 100_000 == 0 {
+    if nodes.is_multiple_of(100_000) {
         if let Some(cb) = progress {
             cb(*nodes, tt.len());
         }

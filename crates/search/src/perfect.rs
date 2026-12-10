@@ -244,7 +244,7 @@ pub fn learn_rule_list(
                     })
                     .sum::<f64>()
                     / den;
-                if best.map_or(true, |(b, _)| sc > b + 1e-12) {
+                if best.is_none_or(|(b, _)| sc > b + 1e-12) {
                     best = Some((sc, c));
                 }
             }
@@ -346,7 +346,7 @@ impl Tree {
                     continue;
                 }
                 let imp = gini(lw, lwy) + gini(tw - lw, twy - lwy);
-                if best.map_or(true, |(b, _, _)| imp < b - 1e-12) {
+                if best.is_none_or(|(b, _, _)| imp < b - 1e-12) {
                     best = Some((imp, f, (v + next) / 2.0));
                 }
             }

@@ -129,8 +129,10 @@ impl Mlp {
             let n = s.outputs * s.inputs + s.outputs;
             ensure!(data.len() >= n * 4, "weights file truncated in {}", s.name);
             let vals: Vec<f32> = data[..n * 4]
-                .chunks_exact(4)
-                .map(|c| f32::from_le_bytes(c.try_into().expect("4 bytes")))
+                .as_chunks::<4>()
+                .0
+                .iter()
+                .map(|c| f32::from_le_bytes(*c))
                 .collect();
             data = &data[n * 4..];
             let (w, b) = vals.split_at(s.outputs * s.inputs);
